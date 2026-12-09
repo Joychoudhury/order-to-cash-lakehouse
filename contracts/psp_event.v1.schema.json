@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "psp_event.v1",
+  "title": "Payment provider webhook event, v1",
+  "type": "object",
+  "required": ["event_id", "event_type", "schema_version", "psp_reference", "order_id", "amount_minor", "currency", "occurred_at"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": { "enum": ["payment.captured", "payment.failed", "refund.succeeded"] },
+    "schema_version": { "const": 1 },
+    "psp_reference": { "type": "string" },
+    "order_id": { "type": "integer" },
+    "amount_minor": { "type": "integer", "minimum": 0, "description": "Amount in paise" },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "occurred_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

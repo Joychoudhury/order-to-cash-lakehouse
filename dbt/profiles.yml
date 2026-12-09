@@ -1,0 +1,10 @@
+# Gold layer runs on DuckDB, reading the silver Delta tables directly.
+# On Databricks you would swap this for the dbt-databricks adapter; the models stay the same.
+o2c:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LAKE_ROOT', '../data/lake') }}/gold.duckdb"
+      extensions: [delta]
+      threads: 4

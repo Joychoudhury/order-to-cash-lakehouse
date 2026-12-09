@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: Daily order counts and revenue from the shop database (not yet reconciled with the PSP).
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: gross_revenue
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+              config: { where: "gross_revenue is not null" }

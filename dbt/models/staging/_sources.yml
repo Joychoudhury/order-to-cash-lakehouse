@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: silver
+    meta:
+      external_location: "delta_scan('{{ env_var('LAKE_ROOT', '../data/lake') }}/silver/{name}')"
+    freshness:
+      warn_after: { count: 15, period: minute }
+      error_after: { count: 60, period: minute }
+    loaded_at_field: _source_ts
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+      - name: order_items
+      - name: payments
+        columns:
+          - name: psp_reference
+            tests: [unique, not_null]
+      - name: refunds
+      - name: psp_events          # built in week 3: set enabled to true then
+        config: { enabled: false }
+        loaded_at_field: occurred_at
+        columns:
+          - name: event_id
+            tests: [unique, not_null]

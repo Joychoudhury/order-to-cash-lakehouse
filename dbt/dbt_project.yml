@@ -1,0 +1,15 @@
+name: o2c
+version: "1.0.0"
+config-version: 2
+profile: o2c
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  o2c:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

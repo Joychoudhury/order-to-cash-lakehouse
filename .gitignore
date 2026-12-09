@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+*.duckdb
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
+*.egg-info/
+dbt/.user.yml

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "psp_event.v2",
+  "title": "Payment provider webhook event, v2 (money nested, fee added)",
+  "type": "object",
+  "required": ["event_id", "event_type", "schema_version", "psp_reference", "order_id", "amount", "occurred_at"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": { "enum": ["payment.captured", "payment.failed", "refund.succeeded"] },
+    "schema_version": { "const": 2 },
+    "psp_reference": { "type": "string" },
+    "order_id": { "type": "integer" },
+    "amount": {
+      "type": "object",
+      "required": ["value_minor", "currency"],
+      "properties": {
+        "value_minor": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 }
+      },
+      "additionalProperties": false
+    },
+    "fee_minor": { "type": "integer", "minimum": 0 },
+    "occurred_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
